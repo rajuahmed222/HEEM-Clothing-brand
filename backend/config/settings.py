@@ -110,13 +110,17 @@ FRONTEND_URL = os.environ.get(
     'http://localhost:5173'
 ).strip().rstrip('/')
 
+
 CORS_ALLOWED_ORIGINS = [
     FRONTEND_URL,
+    "https://heem-clothing-brand-pi.vercel.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     FRONTEND_URL,
+    "https://heem-clothing-brand-pi.vercel.app",
 ]
+
 
 # FRONTEND_URL = 'http://localhost:5173'
 # =========================================================
