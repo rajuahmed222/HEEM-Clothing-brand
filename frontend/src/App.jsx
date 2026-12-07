@@ -191,6 +191,8 @@ import Signup from './pages/auth/Signup.jsx'
 import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 import ResetPassword from './pages/auth/ResetPassword.jsx'
 import VerifyEmail from './pages/auth/VerifyEmail.jsx'
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
+import DataDeletion from './pages/DataDeletion.jsx'
 
 // Discover and Client Services pages are loaded on demand, so they do not make the first page load heavier
 const OurStory = lazy(() => import('./pages/OurStory.jsx'))
@@ -250,6 +252,8 @@ export default function App() {
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/terms" element={<StaticPage title="Terms of Service" />} />
               <Route path="/privacy" element={<StaticPage title="Privacy Policy" />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/data-deletion" element={<DataDeletion />} />
 
               {/* Discover */}
               <Route path="/our-story" element={<OurStory />} />
