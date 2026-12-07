@@ -113,11 +113,13 @@ FRONTEND_URL = os.environ.get(
 
 CORS_ALLOWED_ORIGINS = [
     FRONTEND_URL,
+    "https://heemofficial.com",
     "https://heem-clothing-brand-pi.vercel.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     FRONTEND_URL,
+    "https://heemofficial.com",
     "https://heem-clothing-brand-pi.vercel.app",
 ]
 
@@ -206,7 +208,7 @@ PASSWORD_RESET_TIMEOUT = 3600
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Dhaka'
 
 USE_I18N = True
 
@@ -337,7 +339,6 @@ REST_FRAMEWORK = {
 # FRONTEND
 # =========================================================
 
-FRONTEND_URL = 'http://localhost:5173'
 
 
 # =========================================================
