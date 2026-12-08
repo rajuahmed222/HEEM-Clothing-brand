@@ -209,13 +209,16 @@ const btn = 'inline-block border border-current px-6 py-3 text-sm uppercase trac
 const link = 'inline-block border-b border-current pb-1 text-sm uppercase tracking-[0.18em] transition-colors hover:text-[#B08D57]'
 const pad = 'px-[2.5vw] py-24 md:py-36'
 
-function Media({ src, tone = 0, alt = '', className = '' }) {
-  const cls = `h-full w-full object-cover ${className}`
+// On phones, preserve the media's natural aspect ratio to avoid cropping.
+function Media({ src, tone = 0, alt = '', className = '', natural = false }) {
+  const cls = natural
+    ? `block h-auto min-h-48 w-full max-h-[80svh] bg-[#0e0c0b] object-contain md:h-full md:min-h-0 md:max-h-none md:bg-transparent md:object-cover ${className}`
+    : `h-full w-full object-cover ${className}`
   src = mediaUrl(src)
   if (src && /\.(mp4|webm)(\?|$)/i.test(src))
     return <video className={cls} src={src} autoPlay muted loop playsInline />
   if (src) return <img className={cls} src={src} alt={alt} loading="lazy" />
-  return <div className={`h-full w-full ${className}`} style={{ background: tones[tone % tones.length] }} aria-hidden="true" />
+  return <div className={`${natural ? 'aspect-video w-full md:aspect-auto md:h-full' : 'h-full w-full'} ${className}`} style={{ background: tones[tone % tones.length] }} aria-hidden="true" />
 }
 
 function Reveal({ children, className = '', delay = 0 }) {
@@ -266,9 +269,9 @@ export default function Home() {
   return (
     <>
       {/* 01 Hero video, kept clean */}
-      <section className="hero-in h-[50svh] min-h-80 overflow-hidden md:h-[calc(75svh-3.5rem)] md:min-h-72 nav:h-[calc(75svh-4rem)]">
+      <section className="hero-in overflow-hidden md:h-[calc(75svh-3.5rem)] md:min-h-72 nav:h-[calc(75svh-4rem)]">
         <h1 className="sr-only">HEEM</h1>
-        <Media src={m('home_hero', IMG.hero)} tone={5} alt="HEEM campaign" />
+        <Media src={m('home_hero', IMG.hero)} tone={5} alt="HEEM campaign" natural />
       </section>
 
       {/* Tagline under hero */}
